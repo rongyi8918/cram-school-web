@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    啟航補習班｜單頁官網（純 HTML / CSS / JS，可直接放上 GitHub Pages）
+    CSS、JS 請維持相對路徑（style.css、script.js），不要改成 /style.css。
+
+    最常替換的位置：
+    1. 補習班名稱：搜尋「啟航補習班」
+    2. 官方 LINE：搜尋 line.me
+    3. 課程卡片：複製 article.course-card
+    4. 榮譽榜：搜尋「區塊開始：榮譽榜單」
+    5. 家長／學員專區：搜尋 portal-card，把 href="#" 改成外部網址
+    6. 地址、電話、營業時間、地圖：搜尋「區塊開始：交通資訊」
+    7. 圖片：搜尋 placehold.co（註解裡有建議比例）
+    8. 預約真正送出：到 script.js 啟用 Google Apps Script 的 fetch
+  -->
+  <title>啟航補習班｜國高中英數與升學衝刺</title>
+  <meta name="description" content="啟航補習班提供國中全科、高中英數與升學衝刺。小班教學、對齊段考範圍，歡迎預約免費試聽。">
+  <meta name="theme-color" content="#0F2540">
+  <meta property="og:title" content="啟航補習班｜國高中英數與升學衝刺">
+  <meta property="og:description" content="小班教學、段考範圍對齊。留下電話，預約免費試聽。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <!-- 分享到 LINE 用。建議改成 1200×630 的實際照片絕對網址。 -->
+  <meta property="og:image" content="https://placehold.co/1200x630/0F2540/D4AF37/png?text=QiHang+1200x630">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2540'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D4AF37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="nav-backdrop" data-nav-close></div>
+
+  <!-- 區塊開始：頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <!-- 建議圖片比例 1:1，至少 160×160，透明背景 PNG 或 SVG。替換 src 即可。 -->
+        <img src="https://placehold.co/160x160/0F2540/D4AF37/png?text=LOGO" width="160" height="160" alt="啟航補習班標誌">
+        <span class="brand-text">
+          <strong>啟航補習班</strong>
+          <small>國高中英數・升學衝刺</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟選單">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="頁面區塊">
+        <a href="#courses">課程總覽</a>
+        <a href="#honors">榮譽榜單</a>
+        <a href="#features">教學特色</a>
+        <a href="#booking">試聽預約</a>
+        <a href="#traffic">交通資訊</a>
+      </nav>
+
+      <button type="button" class="btn btn-portal" id="open-portal">
+        <span class="portal-full">家長／學員專區</span>
+        <span class="portal-short">專區</span>
+      </button>
+    </div>
+  </header>
+  <!-- 區塊結束：頂部導覽列 -->
+
+  <main id="main">
+    <!-- 區塊開始：首屏主視覺 -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker kicker-light">國中全科・高中英數・升學衝刺</p>
+          <h1>讀很久，分數卻不動？</h1>
+          <p class="hero-lead">先把學校段考對齊。小班上課、當堂訂正，試聽一堂，確認節奏合不合再報名。</p>
+          <ul class="hero-points">
+            <li>單班約 8–12 人，問題當堂可以問</li>
+            <li>課程跟著段考範圍走</li>
+            <li>出席與成績集中在學員專區</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#booking">立即預約免費試聽</a>
+            <!-- 請把 href 換成官方 LINE 連結，例如 https://line.me/R/ti/p/@your-id -->
+            <a class="btn btn-ghost" href="https://line.me/R/ti/p/@your-id" target="_blank" rel="noopener noreferrer">加入官方 LINE</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <!-- 建議圖片比例 4:3（例如 1200×900），內容可放教室環境或招生海報。 -->
+          <img src="https://placehold.co/1200x900/163556/F8FAFC/png?text=Classroom+4:3" width="1200" height="900" alt="教室環境示意，請替換為實際照片">
+          <figcaption>示意圖・建議替換為 4:3 教室或海報</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- 區塊結束：首屏主視覺 -->
+
+    <!-- 區塊開始：教學特色 -->
+    <section class="section section-muted" id="features">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">教學特色</p>
+          <h2>把該守住的分數，用看得懂的方式守住</h2>
+          <p>小班、對齊段考、狀況查得到。先解決「有讀卻沒有回饋」這件事。</p>
+        </header>
+
+        <div class="feature-grid">
+          <!-- 新增特色：複製一整張 article.feature-card -->
+          <article class="card feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="3"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>小班看得到人</h3>
+            <ul>
+              <li>單班約 8–12 人</li>
+              <li>計算過程當堂訂正</li>
+              <li>跟不上可以立刻問</li>
+            </ul>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>段考範圍對齊</h3>
+            <ul>
+              <li>依各校段考範圍排課</li>
+              <li>考前整理常考題型</li>
+              <li>考後回頭看錯題</li>
+            </ul>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6h13"></path>
+                <path d="M8 12h13"></path>
+                <path d="M8 18h13"></path>
+                <path d="M3 6h.01"></path>
+                <path d="M3 12h.01"></path>
+                <path d="M3 18h.01"></path>
+              </svg>
+            </div>
+            <h3>學習狀況回查</h3>
+            <ul>
+              <li>線上點名看出席</li>
+              <li>段考分數可查詢</li>
+              <li>請假與補課同一入口</li>
+            </ul>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4"></path>
+                <path d="M8 2v4"></path>
+                <path d="M3 10h18"></path>
+                <path d="M9 16l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>試聽後再決定</h3>
+            <ul>
+              <li>免費試聽一堂</li>
+              <li>可指定想聽的科目</li>
+              <li>由專人電話跟家長確認</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- 區塊結束：教學特色 -->
+
+    <!-- 區塊開始：課程總覽 -->
+    <section class="section" id="courses">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">課程總覽</p>
+          <h2>先選班別，再看時段</h2>
+          <p>以下時段為排課示例，實際開班以當期公告為準。</p>
+        </header>
+
+        <div class="tab-list" role="tablist" aria-label="課程分類">
+          <button type="button" class="tab is-active" role="tab" id="tab-junior" aria-controls="panel-junior" aria-selected="true">國中全科／英數</button>
+          <button type="button" class="tab" role="tab" id="tab-senior" aria-controls="panel-senior" aria-selected="false">高中英數</button>
+          <button type="button" class="tab" role="tab" id="tab-sprint" aria-controls="panel-sprint" aria-selected="false">升學衝刺班</button>
+        </div>
+
+        <!-- 頁籤內容：國中。新增課程時，複製 article.course-card 整段。 -->
+        <div class="tab-panel" id="panel-junior" role="tabpanel" aria-labelledby="tab-junior">
+          <div class="course-grid">
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>國文</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週三 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國一至國三，閱讀與國寫需要穩定練習者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>英文</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週一、週四 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國一至國三，單字背了卻用不出來者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>數學</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週二、週五 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國一至國三，計算易跳步或跟不上進度者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>自然</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週六 09:00–12:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國二、國三，理化與生物需要整理者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>社會</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週六 13:30–16:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國二、國三，歷史、地理、公民需要系統整理者</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <!-- 頁籤內容：高中 -->
+        <div class="tab-panel" id="panel-senior" role="tabpanel" aria-labelledby="tab-senior" hidden>
+          <div class="course-grid">
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>高一英文</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週一 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高一，詞彙與文法基礎要補齊者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>高一數學</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週二 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高一，函數與方程式容易卡住者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>高二英文</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週三 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高二，閱讀速度與克漏字要加強者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>高二數學</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週四 19:00–21:00</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高二，多項式、指數對數與三角需要統整者</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <!-- 頁籤內容：升學衝刺 -->
+        <div class="tab-panel" id="panel-sprint" role="tabpanel" aria-labelledby="tab-sprint" hidden>
+          <div class="course-grid">
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>會考總複習</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週六 09:00–12:20</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>國三，準備教育會考，以英數為主</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>學測英文</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週五 19:00–21:30</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高三，準備學測英文閱讀與寫作者</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="card course-card">
+              <p class="course-label">科目</p>
+              <h3>學測數學</h3>
+              <dl class="course-meta">
+                <div>
+                  <dt>上課時段</dt>
+                  <dd>週六 13:30–16:30</dd>
+                </div>
+                <div>
+                  <dt>適合對象</dt>
+                  <dd>高三，準備學測數學、需要題型統整者</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 區塊結束：課程總覽 -->
+
+    <!-- 區塊開始：榮譽榜單 -->
+    <section class="section section-muted" id="honors">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">榮譽榜單</p>
+          <h2>近期段考與升學紀錄</h2>
+          <!-- 換成真實榜單後，可刪掉下一行說明。 -->
+          <p>姓名已遮罩。以下為版面示例，公布前請換成實際成績。</p>
+        </header>
+
+        <div class="honor-grid">
+          <article class="card honor-card">
+            <div class="honor-head">
+              <h3>段考進步獎</h3>
+              <span class="pill">示例</span>
+            </div>
+            <ol class="honor-list">
+              <!-- 一行一位。格式：姓名 - 科目 分數 -->
+              <li>王○明 - 數學 98 分</li>
+              <li>林○萱 - 英文 95 分</li>
+              <li>陳○宇 - 自然 93 分</li>
+              <li>張○婷 - 國文 96 分</li>
+            </ol>
+          </article>
+
+          <article class="card honor-card">
+            <div class="honor-head">
+              <h3>升學榜單</h3>
+              <span class="pill">示例</span>
+            </div>
+            <ol class="honor-list">
+              <li>李○恩 - 會考數學 A++</li>
+              <li>周○豪 - 學測英文 15 級分</li>
+              <li>吳○慈 - 學測數學 14 級分</li>
+              <li>黃○哲 - 錄取○○高中</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- 區塊結束：榮譽榜單 -->
+
+    <!-- 區塊開始：試聽預約 -->
+    <section class="section" id="booking">
+      <div class="container booking-wrap">
+        <header class="section-head">
+          <p class="kicker">試聽預約</p>
+          <h2>留下電話，我們回電確認</h2>
+          <p>填完以下資料即可。我們會在您選的時段，打給家長安排免費試聽。直接來電請看頁尾電話。</p>
+        </header>
+
+        <form class="card booking-form" id="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="student-name">學生姓名 <abbr title="必填">*</abbr></label>
+              <input id="student-name" name="studentName" type="text" maxlength="40" autocomplete="name" placeholder="請輸入學生姓名" aria-describedby="student-name-error" required>
+              <p class="field-error" id="student-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="school-grade">就讀學校與年級 <abbr title="必填">*</abbr></label>
+              <input id="school-grade" name="schoolGrade" type="text" maxlength="80" placeholder="例如：大安國中二年級" aria-describedby="school-grade-error" required>
+              <p class="field-error" id="school-grade-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="subject">想試聽科目 <abbr title="必填">*</abbr></label>
+              <!-- 新增科目：加一個 option，value 與顯示文字一起改。 -->
+              <select id="subject" name="subject" aria-describedby="subject-error" required>
+                <option value="">請選擇</option>
+                <option>國中數學</option>
+                <option>國中英文</option>
+                <option>國中國文</option>
+                <option>國中自然</option>
+                <option>國中社會</option>
+                <option>高中數學</option>
+                <option>高中英文</option>
+                <option>會考衝刺</option>
+                <option>學測衝刺</option>
+                <option>尚未決定，想先諮詢</option>
+              </select>
+              <p class="field-error" id="subject-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="phone">家長聯絡電話 <abbr title="必填">*</abbr></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="例如：0912-345-678" aria-describedby="phone-error" required>
+              <p class="field-error" id="phone-error"></p>
+            </div>
+
+            <div class="field field-full">
+              <label for="contact-time">方便聯絡時段 <abbr title="必填">*</abbr></label>
+              <select id="contact-time" name="contactTime" aria-describedby="contact-time-error" required>
+                <option value="">請選擇</option>
+                <option>平日 16:00 前</option>
+                <option>平日 16:00–19:00</option>
+                <option>平日 19:00 後</option>
+                <option>週六上午</option>
+                <option>週六下午</option>
+              </select>
+              <p class="field-error" id="contact-time-error"></p>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold btn-block">送出預約</button>
+          <p class="form-note">資料只用來聯繫試聽，不會在這個網頁上公開。<abbr title="必填">*</abbr> 為必填。</p>
+        </form>
+      </div>
+    </section>
+    <!-- 區塊結束：試聽預約 -->
+  </main>
+
+  <!-- 區塊開始：交通資訊（頁尾） -->
+  <footer class="site-footer" id="traffic">
+    <div class="container">
+      <header class="section-head section-head-light">
+        <p class="kicker kicker-light">交通資訊</p>
+        <h2>怎麼找到啟航補習班</h2>
+      </header>
+
+      <!-- 以下地址、電話、交通與營業時間皆為示例，請整段替換。 -->
+      <div class="footer-grid">
+        <div>
+          <h3>聯絡方式</h3>
+          <p>地址：台北市大安區復興南路一段 100 號 3 樓</p>
+          <p>電話：<a href="tel:0223456789">02-2345-6789</a></p>
+          <p>捷運：○○線 ○○站，步行約 ○ 分鐘</p>
+          <p>公車：○○路口站牌</p>
+        </div>
+        <div>
+          <h3>營業時間</h3>
+          <p>週一至週五 14:00–21:30</p>
+          <p>週六 09:00–17:00</p>
+          <p>週日公休</p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <!--
+          地圖：Google 地圖搜尋地址 → 分享 → 嵌入地圖 → 複製 iframe 的 src 替換下面網址。
+          建議顯示高度 320px、寬度 100%。「在 Google 地圖開啟」的連結請一起改。
+        -->
+        <iframe
+          class="map-frame"
+          title="啟航補習班地圖"
+          src="https://maps.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BE%A9%E8%88%88%E5%8D%97%E8%B7%AF%E4%B8%80%E6%AE%B5100%E8%99%9F&z=16&hl=zh-TW&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p class="map-actions">
+          <a href="https://maps.google.com/?q=台北市大安區復興南路一段100號" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟</a>
+        </p>
+      </div>
+
+      <div class="copyright">
+        <p>© <span id="year">2026</span> 啟航補習班。版權所有。</p>
+        <a href="#top">回到頂部</a>
+      </div>
+    </div>
+  </footer>
+  <!-- 區塊結束：交通資訊（頁尾） -->
+
+  <!-- 區塊開始：家長／學員專區 -->
+  <div class="modal" id="portal-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="portal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close>關閉</button>
+      <p class="kicker">學員／家長專區</p>
+      <h2 id="portal-title">選擇要使用的服務</h2>
+      <p class="modal-lead">四個入口都先留空。把各按鈕的 href 換成外部網址後，點下去就會另開分頁。</p>
+
+      <div class="portal-grid">
+        <!-- 外部網址：把 href="#" 換成線上點名系統的網址 -->
+        <a class="portal-card" href="#" target="_blank" rel="noopener noreferrer">
+          <strong>線上點名系統</strong>
+          <span>查看出席紀錄</span>
+          <small class="portal-hint"></small>
+        </a>
+        <!-- 外部網址：把 href="#" 換成成績登錄／查詢的網址 -->
+        <a class="portal-card" href="#" target="_blank" rel="noopener noreferrer">
+          <strong>段考成績登錄／查詢</strong>
+          <span>登錄與查詢段考分數</span>
+          <small class="portal-hint"></small>
+        </a>
+        <!-- 外部網址：把 href="#" 換成請假與補課的網址 -->
+        <a class="portal-card" href="#" target="_blank" rel="noopener noreferrer">
+          <strong>線上請假與補課</strong>
+          <span>提出請假、預約補課</span>
+          <small class="portal-hint"></small>
+        </a>
+        <!-- 外部網址：把 href="#" 換成晚自習訂餐的網址 -->
+        <a class="portal-card" href="#" target="_blank" rel="noopener noreferrer">
+          <strong>晚自習訂餐</strong>
+          <span>登記晚自習餐點</span>
+          <small class="portal-hint"></small>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- 區塊結束：家長／學員專區 -->
+
+  <!-- 區塊開始：預約成功提示 -->
+  <div class="modal" id="success-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="success-title" aria-describedby="success-desc">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel modal-panel-narrow">
+      <h2 id="success-title">預約已送出</h2>
+      <p id="success-desc">感謝您。我們會依您填的方便時段，打給家長確認試聽時間。</p>
+      <button type="button" class="btn btn-gold btn-block" data-close>我知道了</button>
+    </div>
+  </div>
+  <!-- 區塊結束：預約成功提示 -->
+</body>
+</html>
